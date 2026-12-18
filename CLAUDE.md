@@ -17,7 +17,7 @@ All three must pass. `check` fails on broken links or anchors, missing alt text,
 ## How changes land
 
 - Never push to `main` and never merge. Work on a branch (`fix/<what>` for fixes, `seo/<slug>` for SEO pages), push it and open a pull request into `main`.
-- `main` is protected: the `check` workflow in `.github/workflows/check.yml` must pass. The Cloudflare "Workers Builds" checks fail on branches other than `main`; that is expected and does not block merging.
+- `main` is protected: the `check` workflow in `.github/workflows/check.yml` must pass. Cloudflare Workers Builds builds only `main`: builds for preview branches are switched off in the Cloudflare dashboard, so branches and pull requests get no "Workers Builds" check. Leave them off: the account runs one build at a time, and branch builds held up production deploys.
 - In the pull request, say what was wrong, what changed and how you checked it.
 
 ## Business facts
