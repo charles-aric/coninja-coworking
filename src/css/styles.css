@@ -1477,6 +1477,20 @@ body.menu-open .nav { z-index: calc(var(--z-menu) + 1); }
     margin-block: calc(var(--s-100) * -1);
   }
   .field input[type="range"] { min-height: 44px; }
+
+  /* Footer: logo, social icons and link rows. Rows of links sit 44px apart
+     instead of 20px plus a gap; the legal links reach into the padding
+     around them, so that row keeps its height. */
+  .brand { min-height: 44px; }
+  .footer__social a { width: 44px; height: 44px; }
+  .footer__links { row-gap: 0; }
+  .footer__links a,
+  .footer__bottom nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer__bottom nav a { margin-block: calc(var(--s-100) * -1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
