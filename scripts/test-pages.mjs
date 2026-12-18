@@ -111,7 +111,12 @@ ok(filled.errors.length === 0, `src/content/index.json fills src/index.html${fil
   const ld = JSON.parse(filled.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1].replaceAll('%SITE_URL%', 'https://x'));
   const faqPage = ld['@graph'].find((g) => g['@type'] === 'FAQPage');
   ok(JSON.stringify(faqPage.mainEntity.map((q) => q.name)) === JSON.stringify(visible), 'FAQ JSON-LD questions are generated from the visible FAQ slots');
-  ok(faqPage.mainEntity[0].acceptedAnswer.text.includes('executive private offices start') && !faqPage.mainEntity[0].acceptedAnswer.text.includes('<a'), 'FAQ JSON-LD answers are the slot text without markup');
+  // Expected answers worked out here, not with slotText, so the test does not depend on the current copy.
+  const nums = [...new Set(Object.keys(values).map((k) => k.match(/^faq_(\d+)_a(?:__html)?$/)?.[1]).filter(Boolean))].map(Number).sort((a, b) => a - b);
+  const answers = nums.map((n) => values[`faq_${n}_a__html`] ?? values[`faq_${n}_a`]);
+  const expected = answers.map((a) => a.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'));
+  const got = faqPage.mainEntity.map((q) => q.acceptedAnswer.text);
+  ok(answers.some((a) => a.includes('<a ')) && JSON.stringify(got) === JSON.stringify(expected) && got.every((t) => !t.includes('<')), 'FAQ JSON-LD answers are the slot text without markup');
 }
 const without = { ...values }; delete without.faq_2_a;
 ok(fillSlots(srcHtml, without, 'index').errors.some((e) => e.includes('slot "faq_2_a" has no value')), 'missing slot value fails');
