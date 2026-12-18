@@ -24,25 +24,45 @@
     const items = [...menu.querySelectorAll('.menu__links a, .menu__foot > *')];
     items.forEach((el, i) => { el.style.transitionDelay = `${Math.min(i * 60, 340)}ms`; });
 
+    // While the menu is open, the page behind it is inert, so keyboard and
+    // screen reader focus stays on the header and the menu.
+    const header = toggle.closest('header');
+    const behind = [...document.body.children].filter((el) => el !== menu && el !== header && !['SCRIPT', 'svg'].includes(el.tagName));
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
     const setMenu = (open) => {
       if (open) menu.hidden = false;
       requestAnimationFrame(() => {
         menu.classList.toggle('is-open', open);
         document.body.classList.toggle('menu-open', open);
+        if (open) requestAnimationFrame(() => menu.querySelector('a')?.focus());
       });
+      behind.forEach((el) => { el.inert = open; });
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       if (!open) setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 320);
     };
 
-    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    toggle.addEventListener('click', () => setMenu(!isOpen()));
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') {
         setMenu(false);
         toggle.focus();
+        return;
+      }
+      // Tab cycles through the close button and the menu links only.
+      if (e.key === 'Tab') {
+        const stops = [toggle, ...menu.querySelectorAll('a')];
+        const i = stops.indexOf(document.activeElement);
+        const last = stops.length - 1;
+        if (e.shiftKey && i <= 0) { e.preventDefault(); stops[last].focus(); }
+        else if (!e.shiftKey && (i === last || i === -1)) { e.preventDefault(); stops[0].focus(); }
       }
     });
+    // A menu left open while the window grows past the phone layout closes itself.
+    window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches && isOpen()) setMenu(false); });
   }
 
   /* ---------- Current section / page indicator ---------- */

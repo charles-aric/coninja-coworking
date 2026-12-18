@@ -676,6 +676,26 @@ body.menu-open .nav { z-index: calc(var(--z-menu) + 1); }
 .extra__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s-75); }
 .extra .link { margin-top: auto; }
 
+/* Link cards (related pages, hub pages): the title link covers the whole card,
+   so the card is one large tap target with one focus ring. */
+.extra--link {
+  position: relative;
+  transition: border-color var(--dur-fade) var(--ease), box-shadow var(--dur-fade) var(--ease);
+}
+.extra--link:hover { border-color: var(--tint-2); box-shadow: var(--shadow-2); }
+.extra--link:hover .link--ink { color: var(--violet); }
+.extra--link .link--ink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.extra--link .link--ink:focus-visible { outline: none; }
+.extra--link .link--ink:focus-visible::after {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
 .plans__note { margin-top: var(--s-300); text-align: center; }
 .plans__note a { color: var(--violet); }
 
@@ -1473,10 +1493,27 @@ body.menu-open .nav { z-index: calc(var(--z-menu) + 1); }
   .crumbs a {
     display: inline-flex;
     align-items: center;
+    min-width: 44px;
     min-height: 44px;
     margin-block: calc(var(--s-100) * -1);
   }
+  .skip { min-height: 44px; display: inline-flex; align-items: center; }
   .field input[type="range"] { min-height: 44px; }
+
+  /* Footer: logo, social icons and link rows. Rows of links sit 44px apart
+     instead of 20px plus a gap; the legal links reach into the padding
+     around them, so that row keeps its height. */
+  .brand { min-height: 44px; }
+  .footer__social a { width: 44px; height: 44px; }
+  .footer__links { row-gap: 0; }
+  .footer__links a,
+  .footer__bottom nav a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .footer__bottom nav a { margin-block: calc(var(--s-100) * -1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
