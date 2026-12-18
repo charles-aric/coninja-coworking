@@ -437,7 +437,7 @@ export function relatedLinks(pages, money) {
 
 const linkCards = (links) => `
         <div class="extras">
-${links.map((l) => `          <article class="extra reveal">
+${links.map((l) => `          <article class="extra extra--link reveal">
             <h3 class="heading-6"><a class="link--ink" href="${esc(l.path)}">${esc(l.title)}</a></h3>
             <p class="body-6 muted">${esc(l.description)}</p>
           </article>`).join('\n')}
