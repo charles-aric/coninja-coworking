@@ -468,7 +468,8 @@ body.menu-open .nav { z-index: calc(var(--z-menu) + 1); }
 .hero__title { max-width: 680px; }
 .hero__title .pill { margin-bottom: var(--s-300); letter-spacing: normal; }
 .hero__title .pill .icon { width: 16px; height: 16px; color: var(--violet); margin-left: var(--s-50); }
-.hero__title .line { display: block; white-space: nowrap; }
+/* Lines wrap when the copy is longer than the column; balance keeps the rows even. */
+.hero__title .line { display: block; text-wrap: balance; }
 .hero__title .line--grad {
   background: linear-gradient(90deg, #000000 0%, #666666 100%);
   -webkit-background-clip: text;
@@ -1330,7 +1331,6 @@ body.menu-open .nav { z-index: calc(var(--z-menu) + 1); }
 @media (max-width: 380px) {
   .tour { padding: var(--s-200) var(--s-100); }
   .form { padding: var(--s-200) var(--s-150, 12px); }
-  .hero__title .line { white-space: normal; }
   .hours__row { flex-wrap: wrap; gap: var(--s-50) var(--s-200); }
   .hours__row dd { text-align: left; }
 }
@@ -1430,8 +1430,53 @@ body.menu-open .nav { z-index: calc(var(--z-menu) + 1); }
   .cta-band { padding: var(--s-400) var(--s-200); border-radius: var(--r-2xl); }
   .compare th,
   .compare td { padding: var(--s-100) var(--s-200); }
+
+  /* Comparison tables on JSON pages: each row becomes a card and each cell is
+     labelled with its column, so three columns never share a phone's width. */
+  .compare--stack,
+  .compare--stack tbody,
+  .compare--stack tr,
+  .compare--stack th,
+  .compare--stack td { display: block; }
+  .compare--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .compare--stack tr { padding: var(--s-200); border-bottom: 1px solid var(--line); }
+  .compare--stack tbody tr:last-child { border-bottom: 0; }
+  .compare--stack th,
+  .compare--stack td { padding: 0; border-bottom: 0; }
+  .compare--stack td { margin-top: var(--s-100); }
+  .compare--stack td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: var(--s-25);
+    color: var(--text-3);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
   .wa-float { right: var(--s-200); bottom: var(--s-200); padding: var(--s-100); }
   .wa-float span { display: none; }
+}
+
+/* Touch screens: every control gets a tap area of at least 44px.
+   Links inside a sentence keep their line height. */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .link:not(p > .link) { min-height: 44px; }
+  .nav__toggle { width: 44px; height: 44px; }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: calc(var(--s-100) * -1);
+  }
+  .field input[type="range"] { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
