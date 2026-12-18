@@ -187,10 +187,10 @@ ${s.paragraphs.map((p, i) => `          <p class="body-3 muted measure${i ? ' mt
           ${head(s, 'heading-2', 'Compare')}
         </div>
         <div class="compare-wrap reveal">
-          <table class="compare body-6">
-            <thead><tr><th scope="col" class="title-4">Item</th>${s.columns.map((c) => `<th scope="col" class="title-4">${esc(c)}</th>`).join('')}</tr></thead>
-            <tbody>
-${s.rows.map((r) => `              <tr><th scope="row" class="title-4">${esc(r[0])}</th><td>${icon('check')}${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('\n')}
+          <table class="compare compare--stack body-6" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" class="title-4">Item</th>${s.columns.map((c) => `<th scope="col" role="columnheader" class="title-4">${esc(c)}</th>`).join('')}</tr></thead>
+            <tbody role="rowgroup">
+${s.rows.map((r) => `              <tr role="row"><th scope="row" role="rowheader" class="title-4">${esc(r[0])}</th><td role="cell" data-label="${esc(s.columns[0])}">${icon('check')}${esc(r[1])}</td><td role="cell" data-label="${esc(s.columns[1])}">${esc(r[2])}</td></tr>`).join('\n')}
             </tbody>
           </table>
         </div>
