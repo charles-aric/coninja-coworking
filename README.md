@@ -95,6 +95,14 @@ Every JSON page belongs to one section, set by the optional top-level `"section"
   `scripts/pages.mjs`; `npm run check` fails if it states any price or hour.
 - **Footer.** The footer partial has a `%HUB_LINKS%` token after "Team office space". The build
   replaces it with a link to each hub that exists ("Guides", "Compare", "Areas"), or nothing.
+- **Links inside the text.** A `text` section, or an item in a `features` section, may have
+  `"link": { "page": "<slug>", "text": "See the private office" }`. Use `index` for the home page.
+  An unknown slug fails the build.
+- **Dates.** `"published"` and `"updated"` (YYYY-MM-DD) set the sitemap `lastmod`. Blog and compare
+  pages also show the date and use it in their `Article` JSON-LD. Change `updated` only when the
+  content changes. Hand-written pages have `updated` in `site.config.json`.
+- **Choosing related pages.** `"related": ["<slug>", …]` (1 to 4) puts those pages first in the
+  Related pages block. The build fills any places left.
 - **Related pages.** Every JSON page gets a "Related pages" block before its final `cta` section
   (at the end when there is none): up to 4 links. First come the next pages of the same section in
   slug order, wrapping round so links spread across the section; then the money pages: home,

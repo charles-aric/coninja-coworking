@@ -9,6 +9,14 @@
   "hero_image": "coworking-desks",
   "service_name": "Coworking space for remote workers",
   "service_type": "Coworking space",
+  "published": "2026-12-18",
+  "related": [
+    "24-7-coworking-space-near-me",
+    "day-pass-coworking-space",
+    "coworking-space-for-1-person",
+    "index"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -73,7 +81,11 @@
         "We don't close between Monday and Friday, so you can work US or UK hours from a proper desk. For example, come in at 9 PM and leave at 6 AM, Monday to Friday.",
         "Our hours, in Islamabad time: open 24 hours from Monday to Friday, 12 PM to 12:30 AM on Saturday and 12 PM to midnight on Sunday.",
         "Hours can change on public holidays. Message us before you come."
-      ]
+      ],
+      "link": {
+        "page": "24-7-coworking-space-near-me",
+        "text": "See weekday 24 hour access"
+      }
     },
     {
       "type": "comparison",

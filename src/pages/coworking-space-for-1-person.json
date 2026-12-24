@@ -9,6 +9,14 @@
   "hero_image": "coworking-desks",
   "service_name": "Coworking seat",
   "service_type": "Coworking space",
+  "published": "2026-12-18",
+  "related": [
+    "day-pass-coworking-space",
+    "shared-office-space-islamabad",
+    "coworking-space-for-remote-workers",
+    "index"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -97,7 +105,11 @@
         "For the minimum stay, ask us on WhatsApp. For bills on a seat, ask us on WhatsApp and we'll confirm what's covered.",
         "Joining takes three steps: message us or book a tour, walk around the floor, then pick your space and start. Tours are free and there's nothing to sign.",
         "If you hire someone later, each extra person takes another seat at PKR 14,000 per seat, per month. Teams of 5 to 10 people or more can work together in the coworking space, and team space is for teams of 20 people or more."
-      ]
+      ],
+      "link": {
+        "page": "day-pass-coworking-space",
+        "text": "See the day pass"
+      }
     },
     {
       "type": "faq",

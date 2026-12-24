@@ -1,0 +1,161 @@
+{
+  "slug": "meeting-room-islamabad",
+  "section": "service",
+  "title": "Meeting Room in Islamabad, E-11 | PKR 3,000 per Hour",
+  "description": "Book a meeting room in Islamabad at Professional Arcade, E-11/3, for PKR 3,000 per hour. Good for client meetings, interviews and team reviews.",
+  "h1": "Meeting room in Islamabad, by the hour",
+  "lead": "The meeting room at CoNinja Coworking, Professional Arcade, E-11/3, is PKR 3,000 per hour. Book it on WhatsApp for client meetings, interviews and team reviews.",
+  "breadcrumb": "Meeting room",
+  "hero_image": "reception",
+  "service_name": "Meeting room in Islamabad",
+  "service_type": "Meeting room rental",
+  "published": "2026-12-24",
+  "related": [
+    "private-office-islamabad",
+    "team-office-space-islamabad",
+    "day-pass-coworking-space",
+    "office-space-for-rent-islamabad"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "What the meeting room costs",
+      "paragraphs": [
+        "The price is PKR 3,000 per hour for the room. It is priced by the hour, separately from the monthly plans.",
+        "Bookings are on WhatsApp only, at 0327 5393390. Send the date, the start time, how many hours you need and how many people are coming, and we will confirm the room."
+      ]
+    },
+    {
+      "type": "features",
+      "heading": "What people book it for",
+      "items": [
+        {
+          "title": "Client meetings",
+          "text": "Sit down with a client at a proper address in E-11/3. Parking is free.",
+          "icon": "users-three"
+        },
+        {
+          "title": "Interviews",
+          "text": "See several candidates in one place on the same day.",
+          "icon": "chats-circle"
+        },
+        {
+          "title": "Team reviews",
+          "text": "Bring a remote team together for a few hours of planning or feedback.",
+          "icon": "presentation"
+        }
+      ]
+    },
+    {
+      "type": "comparison",
+      "heading": "Pay by the hour, or take a plan with the room in it",
+      "columns": [
+        "Meeting room by the hour",
+        "Plan with meeting room access"
+      ],
+      "rows": [
+        [
+          "Price",
+          "PKR 3,000 per hour",
+          "Executive private office from PKR 55,000 per month, or team space at PKR 14,000 per seat, per month"
+        ],
+        [
+          "Who it suits",
+          "People who meet now and then",
+          "Teams that meet clients often and also need a place to work"
+        ],
+        [
+          "Team size",
+          "Tell us how many are coming and we will confirm",
+          "Private office for 4 to 5 people, team space for 20 people or more"
+        ],
+        [
+          "How to book",
+          "WhatsApp, at 0327 5393390",
+          "Take a free tour first, then choose"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "What to ask before you book",
+      "paragraphs": [
+        "Some details depend on your meeting, so ask us on WhatsApp instead of guessing. Useful questions are how many people the room seats, whether there is a screen for your presentation, and whether your time is free.",
+        "If the room matters for an important meeting, come and see it first. Tours are free and there's nothing to sign."
+      ]
+    },
+    {
+      "type": "features",
+      "heading": "What is at the space",
+      "items": [
+        {
+          "title": "High speed fiber internet",
+          "text": "For video calls and shared documents.",
+          "icon": "wifi-high"
+        },
+        {
+          "title": "24/7 UPS power backup",
+          "text": "Backup power for when the mains goes.",
+          "icon": "lightning"
+        },
+        {
+          "title": "Fully air conditioned",
+          "text": "The whole floor is air conditioned.",
+          "icon": "snowflake"
+        },
+        {
+          "title": "Free parking",
+          "text": "Parking at the space is free.",
+          "icon": "car"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Where it is and when you can meet",
+      "paragraphs": [
+        "The address is 1st Floor, Professional Arcade, MPCHS E-11/3, Islamabad 44000. E-11/3 is next to F-11 and close to F-10, G-11 and D-12. Send guests the Google Maps plus code PX3H+HX Islamabad.",
+        "We are open 24 hours from Monday to Friday, 12 PM to 12:30 AM on Saturday and 12 PM to midnight on Sunday. Hours can change on public holidays, so message us before you come."
+      ],
+      "link": {
+        "page": "coworking-space-near-f-11-islamabad",
+        "text": "Coming from F-11, F-10 or G-11"
+      }
+    },
+    {
+      "type": "faq",
+      "heading": "Meeting room questions",
+      "items": [
+        {
+          "q": "How much is a meeting room in Islamabad at CoNinja?",
+          "a": "The meeting room is PKR 3,000 per hour."
+        },
+        {
+          "q": "How do I book the meeting room?",
+          "a": "Message us on WhatsApp at 0327 5393390 with the date, start time, number of hours and number of people. Bookings are handled on WhatsApp only."
+        },
+        {
+          "q": "Is the meeting room priced separately from the monthly plans?",
+          "a": "Yes. The room has its own price, PKR 3,000 per hour. Message us with your date and time and we will confirm the booking."
+        },
+        {
+          "q": "Do any plans include the meeting room?",
+          "a": "Yes. The executive private office includes meeting room access, and team space includes meeting and conference room access."
+        },
+        {
+          "q": "Can I book a meeting in the evening or at the weekend?",
+          "a": "We are open 24 hours from Monday to Friday, 12 PM to 12:30 AM on Saturday and 12 PM to midnight on Sunday. Ask us on WhatsApp whether the room is free at your time."
+        },
+        {
+          "q": "Is there parking for guests?",
+          "a": "Yes, parking is free."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "See the meeting room, then book it",
+      "text": "Take a free tour first, or message 0327 5393390 on WhatsApp with your date, time and number of people."
+    }
+  ]
+}

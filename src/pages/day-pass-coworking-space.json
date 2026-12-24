@@ -9,6 +9,14 @@
   "hero_image": "coworking-desks",
   "service_name": "Coworking day pass",
   "service_type": "Coworking space",
+  "published": "2026-12-18",
+  "related": [
+    "meeting-room-islamabad",
+    "shared-office-space-islamabad",
+    "free-coworking-space-near-me",
+    "index"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -81,7 +89,11 @@
         "Bookings are handled on WhatsApp only, at 0327 5393390. If you need a desk today, message us before you set out.",
         "Tours are free and there's nothing to sign. Book one on WhatsApp or with the tour form on the home page, and visit during opening hours.",
         "Weighing up other workspaces too? Our compare page shows how CoNinja compares with other workspaces in Islamabad."
-      ]
+      ],
+      "link": {
+        "page": "best-coworking-space-islamabad",
+        "text": "Compare coworking spaces"
+      }
     },
     {
       "type": "comparison",

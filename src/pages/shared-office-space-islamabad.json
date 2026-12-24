@@ -9,6 +9,14 @@
   "hero_image": "coworking-desks",
   "service_name": "Shared office space",
   "service_type": "Coworking space",
+  "published": "2026-12-18",
+  "related": [
+    "private-office-islamabad",
+    "day-pass-coworking-space",
+    "office-space-for-rent-islamabad",
+    "index"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -125,7 +133,11 @@
         "A security deposit is needed for a coworking seat, and the deposit is the same amount as the plan's price. For the minimum stay, ask us on WhatsApp. For bills on a seat, ask us on WhatsApp and we'll confirm what's covered.",
         "For a bigger team, team space is for teams of 20 people or more, with room for 35 to 40+: a private space for your team at PKR 14,000 per seat, per month, all bills included.",
         "Weighing up other workspaces too? Our compare page shows how CoNinja compares with other workspaces in Islamabad."
-      ]
+      ],
+      "link": {
+        "page": "coworking-space-vs-private-office",
+        "text": "Coworking seat or private office"
+      }
     },
     {
       "type": "text",

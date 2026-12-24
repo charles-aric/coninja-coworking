@@ -9,6 +9,14 @@
   "hero_image": "executive-cabin",
   "service_name": "Office space for rent in Islamabad",
   "service_type": "Coworking space",
+  "published": "2026-12-18",
+  "related": [
+    "office-space-for-rent-islamabad",
+    "private-office-islamabad",
+    "team-office-space-islamabad",
+    "what-does-a-private-office-mean"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -92,7 +100,11 @@
         "The Hive lists The Hive Blue Area in G-6/2, The Hive ISE Tower on Jinnah Avenue and The Hive Tower in G-9/4. Its prices are not published. It describes its coworking as flexible and month-to-month.",
         "Daftarkhwan lists Daftarkhwan North in Sector I-10/3, Daftarkhwan Vanguard on F-5 Constitution Avenue and Daftarkhwan Skyline in Gulberg Greens. Its Islamabad prices are not published. Its Rawalpindi page states that flexible seats in Rawalpindi start from Rs. 27,500.",
         "CoNinja is in E-11/3, which is next to F-11 and close to F-10, G-11 and D-12. Our compare page puts CoNinja next to other workspaces in Islamabad."
-      ]
+      ],
+      "link": {
+        "page": "best-coworking-space-islamabad",
+        "text": "Compare seven coworking spaces"
+      }
     },
     {
       "type": "features",

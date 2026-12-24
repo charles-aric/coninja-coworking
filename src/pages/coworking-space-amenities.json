@@ -9,6 +9,14 @@
   "hero_image": "lounge",
   "service_name": "Coworking space amenities",
   "service_type": "Coworking space",
+  "published": "2026-12-18",
+  "related": [
+    "shared-office-space-islamabad",
+    "cheap-coworking-space-near-me",
+    "private-office-islamabad",
+    "index"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "features",
@@ -64,7 +72,11 @@
         "This page gives no internet speed and no backup time. The surest test is your own: book the free trial of 1 to 3 hours and see the space for yourself.",
         "Open 24 hours from Monday to Friday, 12 PM to 12:30 AM on Saturday and 12 PM to midnight on Sunday. We don't close between Monday and Friday, so you can work US or UK hours from a proper desk. Come in at 9 PM and leave at 6 AM, Monday to Friday.",
         "Hours can change on public holidays. Message us before you come."
-      ]
+      ],
+      "link": {
+        "page": "24-7-coworking-space-near-me",
+        "text": "See how weekday 24 hour access works"
+      }
     },
     {
       "type": "comparison",
@@ -103,21 +115,17 @@
     },
     {
       "type": "text",
-      "heading": "Bills and deposit by plan",
-      "paragraphs": [
-        "Only team space states that all bills are included. For a coworking seat or a private office, ask us on WhatsApp and we'll confirm what's covered.",
-        "A security deposit is needed for a coworking seat, team space and a private office. The deposit is the same amount as the plan's price."
-      ]
-    },
-    {
-      "type": "text",
       "heading": "Meeting room, parking, kitchen and lounge",
       "paragraphs": [
         "The meeting room is booked by the hour at PKR 3,000 per hour, for client meetings, interviews and team reviews. Team space includes meeting and conference room access, and the executive private office includes meeting room access.",
         "Free parking and 24/7 CCTV security are facilities at the space.",
         "For breaks there are the kitchen and washrooms, unlimited tea and coffee, and a lounge with sofas, a TV and a table tennis table.",
         "More than just desks. We bring founders, freelancers, creators and professionals together under one roof."
-      ]
+      ],
+      "link": {
+        "page": "meeting-room-islamabad",
+        "text": "See the meeting room"
+      }
     },
     {
       "type": "faq",

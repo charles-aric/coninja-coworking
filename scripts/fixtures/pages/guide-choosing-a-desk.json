@@ -9,6 +9,11 @@
   "hero_image": "coworking-desks",
   "service_name": "Coworking space in E-11, Islamabad",
   "service_type": "Coworking space rental",
+  "published": "2026-11-02",
+  "updated": "2026-12-05",
+  "related": [
+    "private-office-islamabad"
+  ],
   "sections": [
     {
       "type": "features",
@@ -16,7 +21,11 @@
       "items": [
         {
           "title": "High speed fiber internet",
-          "text": "Steady enough for client calls, uploads and deploys."
+          "text": "Steady enough for client calls, uploads and deploys.",
+          "link": {
+            "page": "index",
+            "text": "See all plans"
+          }
         },
         {
           "title": "24/7 UPS power backup",
@@ -35,7 +44,11 @@
       "paragraphs": [
         "The floor is open 24 hours from Monday to Friday, 12 PM to 12:30 AM on Saturday and 12 PM to midnight on Sunday.",
         "Try it first with a free trial of 1 to 3 hours. After that, a day pass is PKR 1,000 per day."
-      ]
+      ],
+      "link": {
+        "page": "team-office-space-islamabad",
+        "text": "See team office space"
+      }
     },
     {
       "type": "comparison",

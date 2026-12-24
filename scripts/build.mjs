@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import * as esbuild from 'esbuild';
 import { minify as minifyHtml } from 'html-minifier-terser';
-import { loadPages, validatePage, renderPage, renderHub, hubsFor, hubFooterLinks, relatedLinks, fillSlots, shortTitle } from './pages.mjs';
+import { loadPages, validatePage, renderPage, renderHub, hubsFor, hubFooterLinks, relatedLinks, fillSlots, shortTitle, lastChanged, heroAlt, esc } from './pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
@@ -39,7 +39,6 @@ const isPreview = process.env.PREVIEW === '1';
 // Which host configs to write: cloudflare (also Netlify) | vercel | apache | all
 const TARGET = (process.env.TARGET || 'all').toLowerCase();
 const want = (t) => TARGET === 'all' || TARGET === t;
-const today = new Date().toISOString().slice(0, 10);
 const t0 = Date.now();
 
 const hash = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
@@ -88,6 +87,9 @@ async function processImage(file, outDir, urlDir, widths) {
 }
 const originals = path.join(SRC, 'assets', 'img', 'originals');
 
+// Money pages linked from every "Related pages" block, with the title and description from their content files
+const MONEY_PAGES = ['index.html', 'private-office-islamabad.html', 'team-office-space-islamabad.html'];
+
 // Content pages and slot files are validated before the slow image work, so a bad file fails fast
 const contentPages = await loadPages(PAGES_DIR);
 {
@@ -95,6 +97,7 @@ const contentPages = await loadPages(PAGES_DIR);
     images: (await fs.readdir(originals)).filter((f) => /\.(jpe?g|png)$/i.test(f)).map((f) => path.basename(f, path.extname(f))).sort(),
     icons: [...(await fs.readFile(path.join(SRC, 'partials', 'sprite.html'), 'utf8')).matchAll(/id="i-([a-z0-9-]+)"/g)].map((m) => m[1]),
     reserved: config.pages.map((p) => path.basename(p.file, '.html')),
+    slugs: [...MONEY_PAGES.map((f) => path.basename(f, '.html')), ...contentPages.map(({ data }) => data.slug)],
   };
   const problems = contentPages.flatMap(({ file, data }) => validatePage(data, { ...ctx, file }));
   if (problems.length) {
@@ -197,8 +200,6 @@ function preloadFor(tag) {
   return `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(img, 'avif')}" imagesizes="${sizes}" fetchpriority="high">`;
 }
 
-// Money pages linked from every "Related pages" block, with the title and description from their content files
-const MONEY_PAGES = ['index.html', 'private-office-islamabad.html', 'team-office-space-islamabad.html'];
 const money = MONEY_PAGES.map((file) => {
   const page = config.pages.find((p) => p.file === file);
   const values = slotValues[path.basename(file, '.html')] || {};
@@ -213,6 +214,15 @@ const imageFor = (name) => {
   return { width: img.width, height: img.height, largest: img.widths[img.widths.length - 1] };
 };
 
+// Share image per hero photo: a 1200x630 crop, so each page has its own preview instead of the shared og.jpg
+const shareImages = {};
+for (const name of new Set([...pageData, ...hubs].map((p) => p.hero_image))) {
+  const file = (await fs.readdir(originals)).find((f) => path.basename(f, path.extname(f)) === name);
+  await sharp(path.join(originals, file)).rotate().resize(1200, 630, { fit: 'cover', position: 'centre' })
+    .jpeg({ quality: 78, mozjpeg: true }).toFile(path.join(OUT, 'assets', 'img', `og-${name}.jpg`));
+  shareImages[name] = `/assets/img/og-${name}.jpg`;
+}
+
 // Hand-written pages from site.config.json, then one page per src/pages/<slug>.json, then the hub pages
 const allPages = [
   ...config.pages,
@@ -221,6 +231,8 @@ const allPages = [
     path: `/${data.slug}`,
     priority: '0.7',
     changefreq: 'monthly',
+    updated: lastChanged(data),
+    share: { src: shareImages[data.hero_image], alt: heroAlt(data) },
     source: renderPage(data, imageFor(data.hero_image), related[data.slug]),
   })),
   ...hubs.map((hub) => ({
@@ -228,6 +240,8 @@ const allPages = [
     path: hub.path,
     priority: '0.6',
     changefreq: 'weekly',
+    updated: hub.pages.map(lastChanged).filter(Boolean).sort().at(-1),
+    share: { src: shareImages[hub.hero_image], alt: heroAlt(hub) },
     source: renderHub(hub, imageFor(hub.hero_image)),
   })),
 ];
@@ -242,6 +256,10 @@ for (const page of allPages) {
     return partials[name];
   });
   html = html.replace('%HUB_LINKS%', footerHubLinks ? `\n          ${footerHubLinks}` : '');
+  if (page.share) {
+    html = html.replaceAll('%SITE_URL%/assets/img/og.jpg', `%SITE_URL%${page.share.src}`)
+      .replace(/(<meta property="og:image:alt" content=")[^"]*/, (_, start) => start + esc(page.share.alt));
+  }
   html = html.replaceAll('%SITE_URL%', SITE_URL);
   html = html.replace('href="/css/styles.css"', `href="${css.url}"`);
   html = html.replace('src="/js/main.js"', `src="${js.url}"`);
@@ -275,11 +293,13 @@ for (const page of allPages) {
 /* ------------------------------------------------------------------ */
 /* 5. SEO files                                                       */
 /* ------------------------------------------------------------------ */
+// lastmod is the date the content last changed ("updated" in site.config.json and the JSON pages), never the build
+// date: search engines stop trusting a lastmod that moves on every deploy.
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allPages.filter((p) => p.path).map((p) => `  <url>
-    <loc>${SITE_URL}${p.path}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${SITE_URL}${p.path}</loc>${p.updated ? `
+    <lastmod>${p.updated}</lastmod>` : ''}
     <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
   </url>`).join('\n')}

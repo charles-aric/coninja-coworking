@@ -9,6 +9,14 @@
   "hero_image": "executive-cabin",
   "service_name": "Office space for rent in Islamabad",
   "service_type": "Office space rental",
+  "published": "2026-12-18",
+  "related": [
+    "private-office-islamabad",
+    "team-office-space-islamabad",
+    "meeting-room-islamabad",
+    "find-office-space-for-rent-islamabad"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -27,7 +35,11 @@
         "Money upfront: how much advance rent and security do they want, and for how long are you committed?",
         "Fit-out: does the space come with furniture, air conditioning and a meeting room, or do you buy and install them yourself?",
         "Services: who arranges and pays for the internet connection, backup power, security, parking and utility bills?"
-      ]
+      ],
+      "link": {
+        "page": "find-office-space-for-rent-islamabad",
+        "text": "Where to look for an office in Islamabad"
+      }
     },
     {
       "type": "features",
@@ -35,15 +47,27 @@
       "items": [
         {
           "title": "Executive private office",
-          "text": "The small office for rent in Islamabad: from PKR 55,000 per month, and it suits a team of 4 to 5 people. You get a fully furnished executive office (desk, executive chair and storage in place on day one), dedicated AC, high speed internet, meeting room access, tea and coffee, office boy service, 24/7 UPS power backup, 24/7 CCTV and free parking."
+          "text": "The small office for rent: from PKR 55,000 per month for a team of 4 to 5 people. It is furnished, with a desk, executive chair and storage in place on day one, and has its own AC and a door that closes.",
+          "link": {
+            "page": "private-office-islamabad",
+            "text": "See the private office in E-11"
+          }
         },
         {
           "title": "Team space",
-          "text": "PKR 14,000 per seat, per month, all bills included, for teams of 20 people or more, with room for 35 to 40+. It comes with private space for your team, meeting and conference room access, 24/7 CCTV security and free parking. At PKR 14,000 a seat, a team of 20 pays PKR 280,000 a month with all bills included. This is an estimate; we confirm your quote on WhatsApp."
+          "text": "PKR 14,000 per seat, per month, all bills included, for teams of 20 people or more, with room for 35 to 40+. It comes with private space for your team, meeting and conference room access, 24/7 CCTV security and free parking. At PKR 14,000 a seat, a team of 20 pays PKR 280,000 a month with all bills included. This is an estimate; we confirm your quote on WhatsApp.",
+          "link": {
+            "page": "team-office-space-islamabad",
+            "text": "See team office space"
+          }
         },
         {
           "title": "Coworking seats for smaller teams",
-          "text": "PKR 14,000 per seat, per month. Teams of 5 to 10 people or more can work together in the coworking space, with high speed fiber internet, 24/7 UPS power backup, unlimited tea and coffee, and kitchen and washroom access."
+          "text": "PKR 14,000 per seat, per month. Teams of 5 to 10 people or more can work together in the coworking space, with high speed fiber internet, 24/7 UPS power backup, unlimited tea and coffee, and kitchen and washroom access.",
+          "link": {
+            "page": "shared-office-space-islamabad",
+            "text": "See shared office space"
+          }
         }
       ]
     },
