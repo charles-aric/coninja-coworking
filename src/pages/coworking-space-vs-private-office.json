@@ -9,6 +9,14 @@
   "hero_image": "coworking-desks",
   "service_name": "Coworking seats and executive private offices",
   "service_type": "Coworking space",
+  "published": "2026-12-18",
+  "related": [
+    "private-office-islamabad",
+    "shared-office-space-islamabad",
+    "team-office-space-islamabad",
+    "best-coworking-space-islamabad"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -83,7 +91,11 @@
         "A coworking seat is priced per seat, per month, so the cost depends on how many seats you take. Work out both for your own team before you decide.",
         "Count the deposit too. A coworking seat and a private office both need a security deposit, and it is the same amount as the plan's price.",
         "The office price is a starting price. Ask us on WhatsApp at 0327 5393390 for your quote, and we'll confirm what's covered."
-      ]
+      ],
+      "link": {
+        "page": "office-space-for-rent-islamabad",
+        "text": "See office space for rent"
+      }
     },
     {
       "type": "text",
@@ -93,7 +105,11 @@
         "A coworking seat puts you in a shared room alongside founders, freelancers, creators and professionals. That suits people who want the networking side of coworking. The trade-off is plain: a shared room is less private for confidential meetings.",
         "For client meetings, interviews and team reviews, the meeting room can be booked by the hour at PKR 3,000 per hour.",
         "Night work fits either option. We don't close between Monday and Friday, so you can work US or UK hours from a proper desk: come in at 9 PM and leave at 6 AM, Monday to Friday."
-      ]
+      ],
+      "link": {
+        "page": "private-office-islamabad",
+        "text": "See the private office in E-11"
+      }
     },
     {
       "type": "features",

@@ -11,6 +11,12 @@ export const SECTION_TYPES = ['features', 'text', 'comparison', 'faq', 'cta'];
 // Page sections (the optional top-level "section" key). "service" is the default.
 export const PAGE_SECTIONS = ['service', 'compare', 'blog', 'area'];
 export const sectionOf = (page) => page.section || 'service';
+// Guides and comparisons are articles in JSON-LD; service and area pages are services.
+export const isArticle = (page) => ['blog', 'compare'].includes(sectionOf(page));
+/** The date a page's content last changed (YYYY-MM-DD), or undefined when the page does not say. */
+export const lastChanged = (page) => page.updated || page.published;
+const isDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
+const longDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const WHATSAPP = 'https://wa.me/923275393390';
 const WHATSAPP_TEXT = "Hi%20CoNinja%2C%20I'd%20like%20to%20know%20more%20about%20your%20coworking%20space.";
@@ -37,6 +43,12 @@ export const esc = (s) => String(s)
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&#39;');
 
+/** Escaped text for headings, questions and links, where a sector name such as F-11 must not break at its hyphen. */
+const escHeading = (s) => esc(s).replace(/\b[A-I]-\d{1,2}(?:\/\d)?\b/g, '<span class="nowrap">$&</span>');
+
+/** Alt text for the hero photo of a page or hub. */
+export const heroAlt = (page) => page.hero_alt || DEFAULT_ALT[page.hero_image] || `${page.service_name || page.label} at CoNinja Coworking, E-11/3 Islamabad`;
+
 /** Read every *.json in dir (missing dir = no pages). Returns [{ file, data }]. */
 export async function loadPages(dir) {
   let names;
@@ -60,7 +72,8 @@ const isText = (v) => typeof v === 'string' && v.trim() !== '';
 
 /**
  * Returns a list of problems (empty when the page is valid).
- * ctx: { file, images: string[] (names in originals, no extension), icons: string[], reserved: string[] }
+ * ctx: { file, images: string[] (names in originals, no extension), icons: string[], reserved: string[],
+ *        slugs?: string[] (every page a "related" or "link" key may name; "index" is the home page) }
  */
 export function validatePage(page, ctx) {
   const errs = [];
@@ -71,10 +84,23 @@ export function validatePage(page, ctx) {
     if (!(key in page)) bad(`missing required key "${key}"`);
     else if (!isText(page[key])) bad(`"${key}" must be a non-empty string`);
   }
-  const known = ['slug', 'section', 'title', 'description', 'h1', 'lead', 'breadcrumb', 'hero_image', 'hero_alt', 'service_name', 'service_type', 'sections'];
+  const known = ['slug', 'section', 'title', 'description', 'h1', 'lead', 'breadcrumb', 'hero_image', 'hero_alt', 'service_name', 'service_type', 'published', 'updated', 'related', 'sections'];
   for (const key of Object.keys(page)) if (!known.includes(key)) bad(`unknown key "${key}"`);
   if ('hero_alt' in page && !isText(page.hero_alt)) bad('"hero_alt" must be a non-empty string when present');
   if ('section' in page && !PAGE_SECTIONS.includes(page.section)) bad(`unknown section "${page.section}" (allowed: ${PAGE_SECTIONS.join(', ')})`);
+
+  for (const key of ['published', 'updated']) if (key in page && !isDate(page[key])) bad(`"${key}" must be a date like 2026-12-24`);
+  if (isDate(page.published) && isDate(page.updated) && page.updated < page.published) bad('"updated" is before "published"');
+  if ('related' in page) {
+    if (!Array.isArray(page.related) || !page.related.length || page.related.length > RELATED_MAX || !page.related.every(isText)) bad(`"related" must be 1 to ${RELATED_MAX} page slugs`);
+    else {
+      if (new Set(page.related).size !== page.related.length) bad('"related" names a page twice');
+      for (const slug of page.related) {
+        if (slug === page.slug) bad('"related" must not name the page itself');
+        else if (ctx.slugs && !ctx.slugs.includes(slug)) bad(`"related" names an unknown page "${slug}"`);
+      }
+    }
+  }
 
   if (isText(page.slug)) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug)) bad(`slug "${page.slug}" must be lowercase letters, digits and single hyphens`);
@@ -108,7 +134,14 @@ export function validatePage(page, ctx) {
       if (!Array.isArray(s[key]) || !s[key].length) { bad(`${at} (${s.type}): "${key}" must be a non-empty array`); return []; }
       return s[key];
     };
-    const allowed = { features: ['items'], text: ['paragraphs'], comparison: ['columns', 'rows'], faq: ['items'], cta: ['text'] }[s.type];
+    const link = (obj, where) => {
+      if (!('link' in obj)) return;
+      const l = obj.link;
+      if (!l || typeof l !== 'object' || !isText(l.page) || !isText(l.text) || Object.keys(l).length !== 2) bad(`${where}: "link" must be { "page": "<slug>", "text": "<link text>" }`);
+      else if (l.page === page.slug) bad(`${where}: "link" must not point to the page itself`);
+      else if (ctx.slugs && !ctx.slugs.includes(l.page)) bad(`${where}: "link" names an unknown page "${l.page}"`);
+    };
+    const allowed = { features: ['items'], text: ['paragraphs', 'link'], comparison: ['columns', 'rows'], faq: ['items'], cta: ['text'] }[s.type];
     for (const key of Object.keys(s)) {
       if (!['type', 'heading', ...(s.type === 'cta' ? [] : ['label']), ...allowed].includes(key)) bad(`${at} (${s.type}): unknown key "${key}"`);
     }
@@ -120,9 +153,11 @@ export function validatePage(page, ctx) {
       if (!it || typeof it !== 'object') return bad(`${w} must be an object`);
       text(it, 'title', w);
       text(it, 'text', w);
-      for (const key of Object.keys(it)) if (!['title', 'text', 'icon'].includes(key)) bad(`${w}: unknown key "${key}"`);
+      for (const key of Object.keys(it)) if (!['title', 'text', 'icon', 'link'].includes(key)) bad(`${w}: unknown key "${key}"`);
+      link(it, w);
       if ('icon' in it && !(ctx.icons || []).includes(it.icon)) bad(`${w}: unknown icon "${it.icon}" (allowed: ${(ctx.icons || []).join(', ')})`);
     });
+    if (s.type === 'text') link(s, `${at} (text)`);
     if (s.type === 'text') list('paragraphs').forEach((p, j) => {
       if (!isText(p)) bad(`${at}.paragraphs[${j}] must be a non-empty string`);
     });
@@ -152,8 +187,11 @@ export function validatePage(page, ctx) {
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const head = (s, cls, fallbackLabel) => {
   const label = s.label || fallbackLabel;
-  return `${label ? `<p class="label caption-1">${esc(label)}</p>\n          ` : ''}<h2 class="${cls}">${esc(s.heading)}</h2>`;
+  return `${label ? `<p class="label caption-1">${esc(label)}</p>\n          ` : ''}<h2 class="${cls}">${escHeading(s.heading)}</h2>`;
 };
+
+// Optional in-content link to another page of the site ("index" is the home page)
+const inlineLink = (l) => (l ? `<p class="mt-200"><a class="link body-5" href="/${l.page === 'index' ? '' : l.page}">${escHeading(l.text)}${icon('arrow-right')}</a></p>` : '');
 
 const renderers = {
   features: (s) => `
@@ -163,7 +201,7 @@ const renderers = {
           ${head(s, 'heading-2')}
         </div>
         <ul class="facility-list">
-${s.items.map((it) => `          <li class="facility reveal"><span class="facility__icon">${icon(it.icon || 'check')}</span><div><h3 class="title-2">${esc(it.title)}</h3><p class="body-6 muted">${esc(it.text)}</p></div></li>`).join('\n')}
+${s.items.map((it) => `          <li class="facility reveal"><span class="facility__icon">${icon(it.icon || 'check')}</span><div><h3 class="title-2">${escHeading(it.title)}</h3><p class="body-6 muted">${esc(it.text)}</p>${inlineLink(it.link)}</div></li>`).join('\n')}
         </ul>
       </div>
     </section>`,
@@ -175,7 +213,7 @@ ${s.items.map((it) => `          <li class="facility reveal"><span class="facili
           ${head(s, 'heading-2')}
         </div>
         <div class="reveal">
-${s.paragraphs.map((p, i) => `          <p class="body-3 muted measure${i ? ' mt-200' : ''}">${esc(p)}</p>`).join('\n')}
+${s.paragraphs.map((p, i) => `          <p class="body-3 muted measure${i ? ' mt-200' : ''}">${esc(p)}</p>`).join('\n')}${s.link ? `\n          ${inlineLink(s.link)}` : ''}
         </div>
       </div>
     </section>`,
@@ -204,7 +242,7 @@ ${s.rows.map((r) => `              <tr role="row"><th scope="row" role="rowheade
           ${head(s, 'heading-3', 'FAQ')}
         </div>
         <dl class="faq__list">
-${s.items.map((it) => `          <div class="faq__item reveal"><dt class="title-2">${esc(it.q)}</dt><dd class="body-3 muted">${esc(it.a)}</dd></div>`).join('\n')}
+${s.items.map((it) => `          <div class="faq__item reveal"><dt class="title-2">${escHeading(it.q)}</dt><dd class="body-3 muted">${esc(it.a)}</dd></div>`).join('\n')}
         </dl>
       </div>
     </section>`,
@@ -233,7 +271,7 @@ ${s.items.map((it) => `          <div class="faq__item reveal"><dt class="title-
 export function renderPage(page, image, related = []) {
   const url = `%SITE_URL%/${page.slug}`;
   const src = `/assets/img/${page.hero_image}.jpg`;
-  const alt = page.hero_alt || DEFAULT_ALT[page.hero_image] || `${page.service_name} at CoNinja Coworking, E-11/3 Islamabad`;
+  const alt = heroAlt(page);
   const faqs = page.sections.filter((s) => s.type === 'faq').flatMap((s) => s.items);
 
   const graph = [
@@ -244,7 +282,19 @@ export function renderPage(page, image, related = []) {
         { '@type': 'ListItem', position: 2, name: page.breadcrumb, item: url },
       ],
     },
-    {
+    isArticle(page) ? {
+      '@type': 'Article',
+      headline: page.h1,
+      description: page.description,
+      url,
+      mainEntityOfPage: url,
+      image: `%SITE_URL%/assets/img/${page.hero_image}-${image.largest}.jpg`,
+      ...(page.published ? { datePublished: page.published } : {}),
+      ...(lastChanged(page) ? { dateModified: lastChanged(page) } : {}),
+      inLanguage: 'en',
+      author: { '@type': 'Organization', name: 'CoNinja Coworking', url: '%SITE_URL%/' },
+      publisher: { '@type': 'Organization', name: 'CoNinja Coworking', url: '%SITE_URL%/', logo: { '@type': 'ImageObject', url: '%SITE_URL%/assets/brand/coninja-logo-1024.png' } },
+    } : {
       '@type': 'Service',
       name: page.service_name,
       serviceType: page.service_type,
@@ -298,8 +348,9 @@ ${jsonLd}
       <div class="container lp-hero__grid">
         <div>
           <nav aria-label="Breadcrumb"><ol class="crumbs caption-2"><li><a href="/">Home</a></li><li aria-current="page">${esc(page.breadcrumb)}</li></ol></nav>
-          <h1 class="heading-1">${esc(page.h1)}</h1>
-          <p class="lp-hero__sub body-3 muted">${esc(page.lead)}</p>
+          <h1 class="heading-1">${escHeading(page.h1)}</h1>
+          <p class="lp-hero__sub body-3 muted">${esc(page.lead)}</p>${isArticle(page) && lastChanged(page) ? `
+          <p class="caption-2 faint mt-200">${page.updated ? 'Updated' : 'Published'} <time datetime="${lastChanged(page)}">${longDate(lastChanged(page))}</time></p>` : ''}
           <div class="hero__cta">
             <a class="btn btn--lg button-md" href="/#tour">Book a free tour</a>
             <a class="link body-5" href="${WHATSAPP}?text=${WHATSAPP_TEXT}" target="_blank" rel="noopener">Or WhatsApp <span class="num nowrap">0327 5393390</span>${icon('arrow-right')}</a>
@@ -359,7 +410,7 @@ export function extractFacts(text) {
 
   const num = String.raw`(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s?(k\b)?`;
   for (const re of [
-    new RegExp(String.raw`(?:PKR|Rs\.?|₨)\s?${num}`, 'gi'),
+    new RegExp(String.raw`(?:\bPKR|\bRs\.?|₨)\s?${num}`, 'gi'),
     new RegExp(String.raw`${num}\s?(?:PKR|rupees?)\b`, 'gi'),
     /(\d{1,3}(?:,\d{3})+)()/g,
   ]) {
@@ -412,13 +463,15 @@ export const linkFor = (page) => ({ path: `/${page.slug}`, title: shortTitle(pag
 /**
  * Related links for every JSON page, keyed by slug. Deterministic: depends only on the slugs, never on file order.
  * pages: validated JSON pages. money: the hand-written money pages as [{ path, title, description }], in order.
- * Order: the next pages of the same section in slug order (wrapping round, so links spread across the section),
+ * A page's own "related" slugs come first, in the order given. The rest are filled automatically:
+ * the next pages of the same section in slug order (wrapping round, so links spread across the section),
  * then the money pages (money, then JSON pages with section "service"). Never the page itself.
  * Blog, compare and area pages always keep at least one money page link.
  */
 export function relatedLinks(pages, money) {
   const sorted = [...pages].sort((a, b) => a.slug.localeCompare(b.slug));
   const moneyLinks = [...money, ...sorted.filter((p) => sectionOf(p) === 'service').map(linkFor)];
+  const bySlug = Object.fromEntries([...money.map((m) => [m.path.slice(1) || 'index', m]), ...sorted.map((p) => [p.slug, linkFor(p)])]);
   const out = {};
   for (const page of sorted) {
     const section = sectionOf(page);
@@ -428,7 +481,8 @@ export function relatedLinks(pages, money) {
     const sameMax = section === 'service' ? RELATED_MAX : RELATED_MAX - 1;
     const picked = [];
     const add = (l) => { if (picked.length < RELATED_MAX && l.path !== `/${page.slug}` && !picked.some((x) => x.path === l.path)) picked.push(l); };
-    next.slice(0, sameMax).forEach(add);
+    (page.related || []).map((slug) => bySlug[slug]).filter(Boolean).forEach(add);
+    next.slice(0, Math.max(0, sameMax - picked.length)).forEach(add);
     moneyLinks.forEach(add);
     out[page.slug] = picked;
   }
@@ -438,7 +492,7 @@ export function relatedLinks(pages, money) {
 const linkCards = (links) => `
         <div class="extras">
 ${links.map((l) => `          <article class="extra extra--link reveal">
-            <h3 class="heading-6"><a class="link--ink" href="${esc(l.path)}">${esc(l.title)}</a></h3>
+            <h3 class="heading-6"><a class="link--ink" href="${esc(l.path)}">${escHeading(l.title)}</a></h3>
             <p class="body-6 muted">${esc(l.description)}</p>
           </article>`).join('\n')}
         </div>`;
@@ -538,7 +592,7 @@ export function renderHub(hub, image) {
     },
   ];
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
-  const alt = DEFAULT_ALT[hub.hero_image];
+  const alt = heroAlt(hub);
   return `<!doctype html>
 <html lang="en">
 <head>

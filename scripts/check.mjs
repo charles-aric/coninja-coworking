@@ -44,6 +44,10 @@ for (const hub of Object.values(HUBS)) {
   if (!hubs.some((h) => h.slug === hub.slug) && await exists(path.join(DIST, hub.slug, 'index.html'))) errors.push(`/${hub.slug}/ is built but has no pages`);
 }
 
+// A fixture build (PAGES_DIR set) holds only the fixture pages, but the hand-written pages link to the real ones
+const REAL_PAGES = path.join(ROOT, 'src', 'pages');
+const realSlugs = PAGES_DIR === REAL_PAGES ? [] : (await loadPages(REAL_PAGES)).map(({ data }) => `${data.slug}.html`);
+
 const idsIn = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 const fileForPath = (p) => {
   if (p === '/' || p === '') return 'index.html';
@@ -108,6 +112,7 @@ for (const [file, html] of Object.entries(pages)) {
       continue;
     }
     const target = fileForPath(pathOnly);
+    if (!pages[target] && realSlugs.includes(target)) continue;
     if (!pages[target]) { errors.push(where(`link to unknown page ${href}`)); continue; }
     if (hashPart && !idsIn(pages[target]).has(hashPart)) errors.push(where(`link to missing anchor ${href}`));
   }

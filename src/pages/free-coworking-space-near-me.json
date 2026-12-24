@@ -9,6 +9,14 @@
   "hero_image": "coworking-desks",
   "service_name": "Free coworking trial",
   "service_type": "Coworking space",
+  "published": "2026-12-18",
+  "related": [
+    "day-pass-coworking-space",
+    "cheap-coworking-space-near-me",
+    "coworking-space-for-1-person",
+    "index"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -70,7 +78,11 @@
         "Joining takes three steps: message us or book a tour, walk around the floor, then pick your space and start.",
         "If you would rather look before you try, book a free tour instead. Tours are free and there's nothing to sign. Book one on WhatsApp or with the tour form on the home page, and visit during opening hours.",
         "For who can book the trial and what it covers, ask us on WhatsApp before you come."
-      ]
+      ],
+      "link": {
+        "page": "day-pass-coworking-space",
+        "text": "See the day pass"
+      }
     },
     {
       "type": "comparison",

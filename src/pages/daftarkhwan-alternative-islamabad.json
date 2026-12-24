@@ -9,6 +9,14 @@
   "hero_image": "coworking-desks",
   "service_name": "Coworking space and private offices in E-11/3, Islamabad",
   "service_type": "Coworking space",
+  "published": "2026-11-18",
+  "related": [
+    "best-coworking-space-islamabad",
+    "index",
+    "private-office-islamabad",
+    "day-pass-coworking-space"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -116,7 +124,11 @@
         "Daftarkhwan suits someone who needs to be in I-10/3, F-5 Constitution Avenue, Gulberg Greens, Rawalpindi or Lahore, or who wants one of its listed services such as Events Space or Enterprise Solution.",
         "CoNinja suits someone who lives or works around E-11. E-11/3 is next to F-11 and close to F-10, G-11 and D-12. It also suits freelancers and remote workers who want a proper desk away from home, people working US or UK hours on weekdays, and small teams looking for a daftar in Islamabad without setting one up themselves. Teams of 5 to 10 people or more can work together in the coworking space.",
         "If you want to see a published price and try the space before you pay, CoNinja offers a free trial of 1 to 3 hours. For Daftarkhwan's current prices and hours, check with Daftarkhwan directly."
-      ]
+      ],
+      "link": {
+        "page": "best-coworking-space-islamabad",
+        "text": "Compare seven coworking spaces"
+      }
     },
     {
       "type": "faq",

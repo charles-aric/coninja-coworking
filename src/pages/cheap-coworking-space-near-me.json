@@ -9,6 +9,14 @@
   "hero_image": "coworking-desks",
   "service_name": "Coworking seats, team space and private offices in E-11/3 Islamabad",
   "service_type": "Coworking space",
+  "published": "2026-12-18",
+  "related": [
+    "day-pass-coworking-space",
+    "shared-office-space-islamabad",
+    "free-coworking-space-near-me",
+    "private-office-islamabad"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -116,7 +124,11 @@
         "Working most days or nights on your own: the coworking seat at PKR 14,000 per seat, per month. We are open 24 hours from Monday to Friday, 12 PM to 12:30 AM on Saturday and 12 PM to midnight on Sunday. We don't close between Monday and Friday, so you can work US or UK hours from a proper desk. Come in at 9 PM and leave at 6 AM, Monday to Friday.",
         "Small teams: a private office suits a team of 4 to 5 people, From PKR 55,000 per month. Teams of 5 to 10 people or more can work together in the coworking space at PKR 14,000 per seat, per month.",
         "Teams of 20 or more: At PKR 14,000 a seat, a team of 20 pays PKR 280,000 a month at CoNinja, with all bills included. This is an estimate; we confirm your quote on WhatsApp."
-      ]
+      ],
+      "link": {
+        "page": "best-coworking-space-islamabad",
+        "text": "Compare published prices"
+      }
     },
     {
       "type": "faq",

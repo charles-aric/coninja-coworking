@@ -9,6 +9,14 @@
   "hero_image": "executive-cabin",
   "service_name": "Executive private office",
   "service_type": "Private office",
+  "published": "2026-12-18",
+  "related": [
+    "private-office-islamabad",
+    "office-space-for-rent-islamabad",
+    "coworking-space-vs-private-office",
+    "what-is-a-coworking-space"
+  ],
+  "updated": "2026-12-24",
   "sections": [
     {
       "type": "text",
@@ -109,7 +117,11 @@
         "A security deposit is needed for a private office, and the deposit is the same amount as the plan's price. The minimum stay is not stated, so ask us on WhatsApp.",
         "Bills are not stated for a private office. Ask us on WhatsApp and we'll confirm what's covered.",
         "We are open 24 hours from Monday to Friday, 12 PM to 12:30 AM on Saturday and 12 PM to midnight on Sunday. Hours can change on public holidays, so message us before you come. E-11/3 is next to F-11 and close to F-10, G-11 and D-12."
-      ]
+      ],
+      "link": {
+        "page": "private-office-islamabad",
+        "text": "See the private office in E-11"
+      }
     },
     {
       "type": "faq",

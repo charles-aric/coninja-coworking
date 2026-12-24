@@ -31,6 +31,16 @@
     "hero_alt": { "type": "string", "minLength": 1, "description": "Optional. Alt text for the hero photo. Defaults to the description of that photo already used on the site." },
     "service_name": { "type": "string", "minLength": 1, "description": "Service JSON-LD name." },
     "service_type": { "type": "string", "minLength": 1, "description": "Service JSON-LD serviceType." },
+    "published": { "type": "string", "format": "date", "description": "Optional. Date the page first went live, YYYY-MM-DD. Used in Article JSON-LD (blog and compare pages)." },
+    "updated": { "type": "string", "format": "date", "description": "Optional. Date the content last changed, YYYY-MM-DD. Used for the sitemap lastmod, Article dateModified and the visible date line on blog and compare pages. Falls back to published; without either the page has no lastmod." },
+    "related": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Optional. Slugs to show first in the Related pages block, most relevant first. Use index for the home page. The build fills any places left and fails on an unknown slug."
+    },
     "sections": {
       "type": "array",
       "minItems": 1,
@@ -48,6 +58,16 @@
   },
   "$defs": {
     "text_value": { "type": "string", "minLength": 1 },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page", "text"],
+      "properties": {
+        "page": { "type": "string", "minLength": 1, "description": "Slug of another page on this site, or index for the home page. The build fails on an unknown slug." },
+        "text": { "$ref": "#/$defs/text_value" }
+      },
+      "description": "Optional. A link under the text to another page on this site. Say where it goes, for example: See the private office."
+    },
     "label": { "type": "string", "minLength": 1, "description": "Optional. Small eyebrow line above the heading. comparison defaults to \"Compare\" and faq to \"FAQ\"." },
     "features": {
       "type": "object",
@@ -66,6 +86,7 @@
             "required": ["title", "text"],
             "properties": {
               "title": { "$ref": "#/$defs/text_value" },
+              "link": { "$ref": "#/$defs/link" },
               "text": { "$ref": "#/$defs/text_value" },
               "icon": {
                 "description": "Optional. Icon from src/partials/sprite.html without the i- prefix. Defaults to check.",
@@ -84,6 +105,7 @@
         "type": { "const": "text" },
         "heading": { "$ref": "#/$defs/text_value" },
         "label": { "$ref": "#/$defs/label" },
+        "link": { "$ref": "#/$defs/link" },
         "paragraphs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text_value" } }
       }
     },

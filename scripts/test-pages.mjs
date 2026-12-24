@@ -58,9 +58,16 @@ try {
     const block = guide.match(/<h2 class="heading-3">Related pages<\/h2>([\s\S]*?)<\/section>/)?.[1] || '';
     const hrefs = [...block.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     ok(hrefs.length > 0 && hrefs.length <= 4, `related block has 1 to 4 links (${hrefs.join(' ')})`);
-    ok(hrefs[0] === '/guide-night-shifts' && !hrefs.includes('/guide-choosing-a-desk'), 'related links: same section first, never the page itself');
+    ok(hrefs[0] === '/private-office-islamabad' && hrefs[1] === '/guide-night-shifts' && !hrefs.includes('/guide-choosing-a-desk'), 'related links: the page\'s own "related" first, then the same section, never the page itself');
     ok(hrefs.some((h) => ['/', '/private-office-islamabad', '/team-office-space-islamabad', '/coworking-space-e-11'].includes(h)), 'blog page links to at least one money page');
     ok(guide.indexOf('Related pages') < guide.indexOf('class="cta-band'), 'related block sits before the final cta');
+    ok(guide.includes('"@type": "Article"') && !guide.includes('"@type": "Service"') && guide.includes('"datePublished": "2026-11-02"') && guide.includes('"dateModified": "2026-12-05"'), 'blog page has Article JSON-LD with its dates');
+    ok(guide.includes('Updated <time datetime="2026-12-05">5 December 2026</time>'), 'blog page shows when it was updated');
+    ok(guide.includes('href="/team-office-space-islamabad">See team office space') && guide.includes('href="/">See all plans'), 'links inside text and features sections');
+    ok(!html.includes('"@type": "Article"'), 'service page is not an Article');
+    const entry = (p) => sitemap.split('<url>').find((u) => u.includes(`${p}</loc>`)) || '';
+    ok(entry('/guide-choosing-a-desk').includes('<lastmod>2026-12-05</lastmod>') && entry('/blog/').includes('<lastmod>2026-12-05</lastmod>') && !entry('/coworking-space-e-11').includes('<lastmod>'), 'sitemap lastmod is the content date, and is left out when unknown');
+    ok(/og:image" content="[^"]+\/assets\/img\/og-[a-z-]+\.jpg"/.test(guide), 'page has its own share image');
     const index = await read('index.html');
     ok(!/data-slot|%SLOT%|%FAQ_JSONLD%/.test(index), 'hand-written pages have every slot filled');
   }
@@ -74,6 +81,7 @@ const ctx = {
   images: (await fs.readdir(originals)).map((f) => path.basename(f, path.extname(f))),
   icons: [...(await fs.readFile(path.join(ROOT, 'src', 'partials', 'sprite.html'), 'utf8')).matchAll(/id="i-([a-z0-9-]+)"/g)].map((m) => m[1]),
   reserved: [],
+  slugs: ['index', 'private-office-islamabad', 'team-office-space-islamabad'],
 };
 const allowed = allowedFacts(JSON.parse(await fs.readFile(path.join(ROOT, 'site.facts.json'), 'utf8')));
 for (const name of (await fs.readdir(path.join(FIXTURES, 'invalid'))).sort()) {
@@ -126,6 +134,8 @@ ok(slotValueProblems('lead', 'Plain <b>bold</b>').some((e) => e.includes('plain 
 ok(slotValueProblems('x__html', 'See <a href="https://example.com">this</a>').some((e) => e.includes('must be an internal path')), '__html slot with an outside link fails');
 ok(slotValueProblems('x__html', '<script>x</script>').some((e) => e.includes('tag not allowed')), '__html slot with a disallowed tag fails');
 ok(slotValueProblems('x__html', 'A <a class="violet" href="/terms">link</a>,<br><b>bold</b>').length === 0, '__html slot with allowed markup passes');
+ok(factProblems({ t: 'It offers 24/7 access and the others 18 desks.' }, allowed, 'x').length === 0, 'words that end in "rs" before a number are not read as a price');
+ok(factProblems({ t: 'A seat is Rs 18.' }, allowed, 'x').length === 1, 'an unknown price written with Rs still fails');
 ok(factProblems(values, allowed, 'src/content/index.json').length === 0, 'src/content/index.json passes the facts check');
 ok(factProblems({ ...values, faq_2_a: 'Yes. A day pass is PKR 1,500 per day.' }, allowed, 'src/content/index.json').some((e) => e.includes('price "PKR 1,500" is not in site.facts.json')), 'wrong price in a content JSON fails the facts check');
 

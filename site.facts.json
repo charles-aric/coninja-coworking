@@ -295,6 +295,140 @@
       "free_trial": "Not published",
       "tours": "You can book a tour of each centre with them.",
       "sources": ["https://www.regus.com/en/pk/islamabad"]
+    },
+    "workzone": {
+      "name": "WorkZone",
+      "website": "https://workzonespaces.com",
+      "checked": "24 December 2026",
+      "describes_itself_as": "flexible coworking spaces in Islamabad",
+      "locations": {
+        "islamabad": [
+          {
+            "name": "WorkZone E-11",
+            "area": "Lower Basement, IK Tower, Street 36, MPCHS Markaz, E-11/3"
+          },
+          {
+            "name": "WorkZone Blue Area",
+            "area": "5th Floor, Feroze Center, Main Fazle Haq Road, Blue Area"
+          },
+          {
+            "name": "WorkZone G-11",
+            "area": "Office 26, 3rd Floor, Silver City Plaza, G-11 Markaz"
+          },
+          {
+            "name": "WorkZone Gulberg Greens",
+            "area": "4th Floor, Tower 81, Executive Block, Civic Center, Gulberg Greens"
+          }
+        ]
+      },
+      "services_listed": [
+        "Dedicated Desk",
+        "Private Office",
+        "Virtual Office",
+        "Dailys",
+        "Meeting Rooms"
+      ],
+      "prices": {
+        "service_page_cards": {
+          "shared_space": "Rs 20K Monthly, for 1 person",
+          "private_office": "Rs 25K Monthly, for 1 person",
+          "meeting_rooms": "Rs 2500 /Hour, for 8 people",
+          "virtual_office": "Rs 7000 Monthly",
+          "dailys": "Rs 3000 Daily"
+        },
+        "home_page": {
+          "dedicated_desk": "Rs 7,000, no unit stated",
+          "private_office": "Rs 20,000 for a team of up to 8 members, no unit stated"
+        },
+        "note": "Their home page and their service pages show different prices, and no price is given for one branch. Always say so and tell the reader to confirm with them."
+      },
+      "hours": "Their home page says spaces are accessible 24/7 for members, with staff support from 9:00 AM to 6:00 PM, Monday to Friday. Their E-11 page lists a dedicated desk with 24/7 access, a day desk (8am-6pm) and a night desk (7pm-4am).",
+      "free_trial": "Their E-11 page offers a 1-day free demo.",
+      "tours": "They offer a free tour that you book with them.",
+      "deposit_and_minimum_term": "Not published",
+      "sources": [
+        "https://workzonespaces.com/",
+        "https://workzonespaces.com/e-11/",
+        "https://workzonespaces.com/g-11/",
+        "https://workzonespaces.com/dedicated-desk/",
+        "https://workzonespaces.com/meeting-rooms/"
+      ]
+    },
+    "cowork24": {
+      "name": "Cowork24",
+      "website": "https://cowork24.pk",
+      "checked": "24 December 2026",
+      "describes_itself_as": "a leading coworking and flexible workspace provider in Islamabad",
+      "locations": {
+        "islamabad": [
+          {
+            "name": "Cowork24 I-10/3",
+            "area": "Plot # 78, St. 06, I-10/3"
+          },
+          {
+            "name": "Cowork24 Gulberg Greens",
+            "area": "Skypark One, Main Gulberg Expressway"
+          },
+          {
+            "name": "Cowork24 PWD Executive",
+            "area": "Plot # 6, Block C, opposite MCB Bank, PWD"
+          },
+          {
+            "name": "Cowork24 PWD Prime",
+            "area": "Plot # 1, B Block, above Habib Metro Bank, Main PWD Road"
+          }
+        ]
+      },
+      "services_listed": [
+        "Coworking",
+        "Private Offices",
+        "Meeting Room",
+        "Conference Room",
+        "Huddle Room",
+        "Focus Pods",
+        "Event Hall",
+        "Serviced Offices",
+        "Virtual Offices",
+        "Dedicated Desks"
+      ],
+      "prices": {
+        "i_10_3": {
+          "day_pass": "Rs 2,000 per day",
+          "dedicated_desk": "Rs 19,500 per month",
+          "private_office": "Rs 28,500 per seat"
+        },
+        "gulberg_greens": {
+          "day_pass": "Rs 2,500 per day",
+          "dedicated_desk": "Rs 24,500 per month",
+          "private_office": "Rs 35,000 per seat"
+        },
+        "pwd_executive": {
+          "day_pass": "Rs 2,000 per day",
+          "dedicated_desk": "Rs 14,500 per month",
+          "private_office": "Rs 17,000 per seat"
+        },
+        "pwd_prime": {
+          "day_pass": "Rs 2,000 per day",
+          "dedicated_desk": "Rs 15,000 per month",
+          "private_office": "Rs 17,000 per seat"
+        },
+        "meeting_rooms": "PKR 1,000/hour for a 1 person calling pod, PKR 2,000/hour for a huddle room for up to 4 people, PKR 3,000/hour for a meeting room for 6 to 8 people. Rates can differ by branch.",
+        "note": "Their dedicated desk page gives a rate of PKR 24,500 per seat per month without naming a branch."
+      },
+      "hours": "Their home page says they offer 24/7 access. Their dedicated desk page says membership is for one 12-hour shift, morning or evening.",
+      "free_trial": "Not published",
+      "tours": "You can book a tour with them.",
+      "deposit_and_minimum_term": "Dedicated desk: a one-month refundable security deposit. Private office: a minimum rental period of three months.",
+      "sources": [
+        "https://cowork24.pk/",
+        "https://cowork24.pk/cowork-i-10/",
+        "https://cowork24.pk/cowork-gulberg/",
+        "https://cowork24.pk/cowork-executive/",
+        "https://cowork24.pk/cowork-prime/",
+        "https://cowork24.pk/spaces/dedicated-desk-islamabad/",
+        "https://cowork24.pk/spaces/private-offices-islamabad/",
+        "https://cowork24.pk/spaces/meeting-rooms-islamabad/"
+      ]
     }
   },
 
